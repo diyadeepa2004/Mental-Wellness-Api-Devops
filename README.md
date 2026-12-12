@@ -1,6 +1,6 @@
 # Mental Wellness Check-In API
 
-A Spring Boot REST API demonstrating an end-to-end DevOps workflow for a mental wellness application. This project focuses on automating software delivery using CI/CD, containerization, infrastructure management, and monitoring tools commonly used in industry.
+A Spring Boot REST API demonstrating a proof-of-concept DevOps workflow for a mental wellness application. This project focuses on automating software delivery using CI/CD, containerization, infrastructure management, and monitoring tools commonly used in industry.
 
 ---
 
@@ -9,7 +9,6 @@ A Spring Boot REST API demonstrating an end-to-end DevOps workflow for a mental 
 The application allows users to record daily mood check-ins through REST APIs while showcasing a complete DevOps pipeline.
 
 The project demonstrates:
-
 - Version control using Git and GitHub
 - Automated builds with Maven
 - Unit testing using JUnit
@@ -21,19 +20,6 @@ The project demonstrates:
 
 ---
 
-## Features
-
-- REST API built using Spring Boot
-- Automated Maven build process
-- JUnit test execution
-- Jenkins CI/CD pipeline
-- Dockerized application deployment
-- Infrastructure as Code using Puppet
-- Real-time application monitoring
-- Dashboard visualization using Grafana
-- Host and service monitoring using Nagios
-
----
 
 ## Tech Stack
 
