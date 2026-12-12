@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Wellness Check-In</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #edf3ee;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #294b39;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            font-size: 26px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #718078;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin: 25px 0 10px;
+            font-weight: bold;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        select {
+            border: 1px solid #ccd8ce;
+            background: #f7faf7;
+        }
+
+        button {
+            margin-top: 18px;
+            background: #47785c;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #365f48;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        #result {
+            text-align: center;
+            margin-top: 20px;
+            min-height: 24px;
+        }
+
+        footer {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e5eae5;
+            text-align: center;
+            color: #819087;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌿 Mental Wellness Check-In</h1>
+
+    <p class="subtitle">
+        Take a moment to acknowledge how you feel today.
+    </p>
+
+    <label for="mood">How are you feeling?</label>
+
+    <select id="mood">
+        <option value="">Select your mood</option>
+        <option value="happy">😊 Happy</option>
+        <option value="sad">😔 Sad</option>
+        <option value="anxious">😟 Anxious</option>
+        <option value="tired">😴 Tired</option>
+        <option value="stressed">😣 Stressed</option>
+        <option value="excited">🤩 Excited</option>
+        <option value="calm">😌 Calm</option>
+    </select>
+
+    <button id="submit" onclick="submitMood()">
+        Submit Check-In
+    </button>
+
+    <p id="result" aria-live="polite"></p>
+
+    <footer>
+        Java · Spring Boot · Docker · Render
+        <br>
+        Proof of Concept — Demonstration Only
+        <br>
+        Mood entries are not stored.
+    </footer>
+
+</div>
+
+<script>
+    async function submitMood() {
+        const mood = document.getElementById("mood").value;
+        const result = document.getElementById("result");
+        const button = document.getElementById("submit");
+
+        if (!mood) {
+            result.textContent = "Please select a mood.";
+            return;
+        }
+
+        button.disabled = true;
+        result.textContent = "Submitting...";
+
+        try {
+            const response = await fetch(
+                "/checkin?mood=" + encodeURIComponent(mood),
+                { method: "POST" }
+            );
+
+            if (!response.ok) {
+                throw new Error("Request failed");
+            }
+
+            result.textContent = await response.text();
+
+        } catch (error) {
+            result.textContent = "Unable to submit. Please try again.";
+        } finally {
+            button.disabled = false;
+        }
+    }
+</script>
+
+</body>
+</html>
