@@ -28,6 +28,7 @@ The project demonstrates:
 | Java 17 | Backend Development |
 | Spring Boot | REST API |
 | Maven | Build Automation |
+| JUnit 5 | Unit Testing |
 | Git & GitHub | Version Control |
 | Jenkins | CI/CD Pipeline |
 | Docker | Containerization |
